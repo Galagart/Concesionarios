@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Concesionarios</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SC</div>
+      <div>
+        <div class="brand-title">Sistema de Concesionarios</div>
+        <div class="brand-sub">Demo local (sin backend)</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span id="sessionInfo" class="pill">No autenticado</span>
+      <button id="btnLogout" class="btn ghost" style="display:none;">Salir</button>
+    </div>
+  </header>
+
+  <div id="appLayout" class="layout" style="display:none;">
+    <aside class="sidebar">
+      <div class="nav">
+        <div class="nav-section">General</div>
+        <button class="nav-item active" data-route="home" type="button">Inicio</button>
+
+        <div class="nav-section" data-roles="ADMIN">Administración</div>
+        <button class="nav-item" data-route="admin" data-roles="ADMIN" type="button">Panel Admin</button>
+
+        <div class="nav-section" data-roles="CONCESIONARIO,ADMIN">Concesionario</div>
+        <button class="nav-item" data-route="concesionario-clientes" data-roles="CONCESIONARIO,ADMIN" type="button">Clientes</button>
+        <button class="nav-item" data-route="concesionario-vendedores" data-roles="CONCESIONARIO,ADMIN" type="button">Vendedores</button>
+        <button class="nav-item" data-route="concesionario-transacciones" data-roles="CONCESIONARIO,ADMIN" type="button">Transacciones</button>
+        <button class="nav-item" data-route="concesionario-pagos" data-roles="CONCESIONARIO,ADMIN" type="button">Pagos</button>
+
+        <div class="nav-section" data-roles="VENDEDOR,ADMIN">Vendedor</div>
+        <button class="nav-item" data-route="vendedor-ventas" data-roles="VENDEDOR,ADMIN" type="button">Ventas</button>
+
+        <div class="nav-section" data-roles="CLIENTE,ADMIN">Cliente</div>
+        <button class="nav-item" data-route="cliente-cuenta" data-roles="CLIENTE,ADMIN" type="button">Cuenta corriente</button>
+        <button class="nav-item" data-route="cliente-vehiculos" data-roles="CLIENTE,ADMIN" type="button">Vehículos</button>
+
+        <div class="nav-section" data-roles="AUDITOR,ADMIN">Auditor</div>
+        <button class="nav-item" data-route="auditor" data-roles="AUDITOR,ADMIN" type="button">Solo lectura</button>
+      </div>
+    </aside>
+
+    <main class="content" id="mainContent"></main>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">Ingresar</h3>
+        <span class="pill">Demo</span>
+      </div>
+
+      <div class="grid" style="margin-top:12px; grid-template-columns: 1fr; gap:10px;">
+        <label class="field">
+          <span class="field-label">Usuario</span>
+          <input class="input" id="loginUser" placeholder="admin" autocomplete="username" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Contraseña</span>
+          <input class="input" id="loginPass" placeholder="admin123" type="password" autocomplete="current-password" />
+        </label>
+
+        <button class="btn" id="btnLogin" type="button">Ingresar</button>
+        <div id="loginErr" class="pill bad" style="display:none;"></div>
+      </div>
+
+      <div class="muted small" style="margin-top:10px;">
+        <b>admin/admin123</b> · conc_central/1234 · vend_central/1234 · cliente_maria/1234 · auditor/1234
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
